@@ -4,18 +4,19 @@
 #
 Summary:	Obtain and optionally keep active a Kerberos v5 ticket
 Name:		kstart
-Version:	4.1
-Release:	2
+Version:	4.3
+Release:	1
 License:	MIT
 Group:		Applications
 Source0:	http://archives.eyrie.org/software/kerberos/%{name}-%{version}.tar.gz
-# Source0-md5:	313e6f120d2e6f2e79ab20b1a4ec8be5
+# Source0-md5:	029a57f503099263bf67688343cebf89
 URL:		http://www.eyrie.org/~eagle/software/kstart/
 %if %{with krb5}
 BuildRequires:	krb5-devel
 %else
 BuildRequires:	heimdal-devel
 %endif
+BuildRequires:	keyutils-devel
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -34,7 +35,8 @@ to obtain tickets and AFS tokens with a single command.
 %build
 %configure \
 	--disable-k4start \
-	--enable-setpag
+	--enable-setpag \
+	--with-libkeyutils
 
 %{__make}
 
